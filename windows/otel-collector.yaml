@@ -16,6 +16,8 @@ exporters:
     endpoint: 127.0.0.1:8889
     resource_to_telemetry_conversion:
       enabled: true
+    # Default is 5m: a batch run (QA suite) would vanish 5 minutes after it finished.
+    metric_expiration: 24h
   debug:
     verbosity: basic
 
