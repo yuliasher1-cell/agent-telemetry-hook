@@ -53,7 +53,7 @@ def test_duration_histogram(collector):
     assert h["unit"] == "s" and h["histogram"]["aggregationTemporality"] == 1
     point = h["histogram"]["dataPoints"][0]
     assert point["count"] == "1" and 0.05 <= point["sum"] < 1
-    assert point["bucketCounts"][0] == "1"  # <= 1s bucket
+    assert point["bucketCounts"][0] == "1"  # <= 0.1s bucket
     assert len(point["bucketCounts"]) == len(point["explicitBounds"]) + 1
 
 

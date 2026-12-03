@@ -69,7 +69,10 @@ panels = [
               "renameByName": {"Value #A": "Cost (USD)", "Value #B": "Tokens", "Value #C": "Runs"}}}],
           defaults={"decimals": 2}),
 ]
+NEUTRAL = {"color": {"mode": "fixed", "fixedColor": "blue"}}
 for p in panels:
+    if p["type"] == "stat" and p["title"] in ("Runs", "Tokens", "Tool calls"):
+        p["fieldConfig"]["defaults"].update(NEUTRAL)
     if p["type"] == "table":
         for t in p["targets"]:
             t.update({"format": "table", "instant": True})

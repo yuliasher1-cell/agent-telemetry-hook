@@ -20,8 +20,8 @@ from typing import Any
 DELTA = 1  # AggregationTemporality.DELTA
 SCOPE = {"name": "agent-telemetry-hook", "version": "0.1.0"}
 
-# Seconds. Covers a quick tool-less answer up to a long agentic run.
-DEFAULT_DURATION_BOUNDS = [1, 2, 5, 10, 30, 60, 120, 300, 600, 1800]
+# Seconds. Covers a fast single LLM call up to a long agentic run.
+DEFAULT_DURATION_BOUNDS = [0.1, 0.25, 0.5, 1, 2, 5, 10, 30, 60, 120, 300, 600, 1800]
 
 
 def _kv(attrs: dict[str, Any]) -> list[dict]:
