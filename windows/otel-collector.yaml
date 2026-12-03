@@ -1,0 +1,27 @@
+# Same pipeline as observability/otel-collector.yaml, but listening on 127.0.0.1 only
+# (no Windows Firewall prompt, nothing exposed to the network).
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 127.0.0.1:4318
+
+processors:
+  deltatocumulative:
+    max_stale: 24h
+  batch: {}
+
+exporters:
+  prometheus:
+    endpoint: 127.0.0.1:8889
+    resource_to_telemetry_conversion:
+      enabled: true
+  debug:
+    verbosity: basic
+
+service:
+  pipelines:
+    metrics:
+      receivers: [otlp]
+      processors: [deltatocumulative, batch]
+      exporters: [prometheus, debug]

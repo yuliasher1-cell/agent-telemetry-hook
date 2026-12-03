@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd /ABSOLUTE/PATH/TO/agent-telemetry-hook && python3 -m agent_telemetry.claude_code",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd /ABSOLUTE/PATH/TO/agent-telemetry-hook && python3 -m agent_telemetry.claude_code",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

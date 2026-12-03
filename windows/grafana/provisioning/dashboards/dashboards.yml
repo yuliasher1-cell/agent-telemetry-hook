@@ -1,0 +1,8 @@
+apiVersion: 1
+providers:
+  - name: agent-telemetry
+    folder: Agents
+    type: file
+    options:
+      # set by windows/start.ps1 to <repo>\observability\grafana\dashboards
+      path: ${AGENT_DASHBOARDS_DIR}
