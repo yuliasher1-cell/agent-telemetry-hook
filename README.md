@@ -71,7 +71,9 @@ with track_run("travel-agent", model="gemini-2.5-flash", env="prod") as run:
 def answer(q):
     current_run().add_usage(input=812, output=240)
 ```
-
+**Real-world use:** [agent-vs-agent-qa](https://github.com/yuliasher1-cell/agent-vs-agent-qa)
+sends one run per role (agent under test, tester agent, LLM judge) after every QA scenario,
+so Grafana shows tokens, cost and latency per release and per scenario.
 ## Use with Claude Code
 
 Copy `examples/claude-settings.json` into `.claude/settings.json` (project) or
