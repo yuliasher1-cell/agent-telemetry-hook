@@ -4,6 +4,13 @@ A **post-execution hook for AI agents**: after every agent run it sends usage an
 statistics (tokens, estimated cost, duration, LLM calls, tool calls, errors) over
 **OpenTelemetry (OTLP)** to an **OTel Collector → Prometheus → Grafana** dashboard.
 
+# agent-telemetry-hook
+
+A **post-execution hook for AI agents**: after every agent run it sends usage and run
+statistics (...) to an **OTel Collector → Prometheus → Grafana** dashboard.
+
+![Grafana dashboard](docs/grafana-dashboard.png)
+
 It works two ways:
 
 1. **Any Python agent**: wrap the run in `track_run(...)` or use the `@telemetry_hook` decorator.
